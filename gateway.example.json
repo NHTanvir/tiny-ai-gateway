@@ -1,0 +1,46 @@
+{
+  "listen": "127.0.0.1:8787",
+  "cooldown_seconds": 30,
+  "upstreams": [
+    {
+      "name": "openai",
+      "protocol": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key": "$OPENAI_API_KEY",
+      "rpm": 500,
+      "tpm": 200000,
+      "concurrency": 20
+    },
+    { "name": "local", "protocol": "openai", "base_url": "http://127.0.0.1:11434/v1" },
+    {
+      "name": "anthropic",
+      "protocol": "anthropic",
+      "base_url": "https://api.anthropic.com",
+      "api_key": "$ANTHROPIC_API_KEY"
+    }
+  ],
+  "aliases": {
+    "fast": {
+      "strategy": "fallback",
+      "targets": [
+        { "upstream": "openai", "model": "YOUR-OPENAI-MODEL" },
+        { "upstream": "local", "model": "YOUR-LOCAL-MODEL" }
+      ]
+    },
+    "claude": {
+      "strategy": "fallback",
+      "targets": [{ "upstream": "anthropic", "model": "YOUR-ANTHROPIC-MODEL" }]
+    }
+  },
+  "keys": [
+    {
+      "name": "alice",
+      "sha256": "PASTE-OUTPUT-OF: tiny-ai-gateway keygen",
+      "aliases": ["fast", "claude"],
+      "rpm": 60,
+      "tpm": 100000,
+      "concurrency": 4
+    }
+  ],
+  "prices": { "fast": { "in_per_m": 0.5, "out_per_m": 1.5 } }
+}
