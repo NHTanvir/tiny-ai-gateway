@@ -1,0 +1,45 @@
+{
+  "name": "tiny-ai-gateway",
+  "version": "0.1.0",
+  "description": "A self-hosted AI gateway with per-key limits, fallback and usage logs in one small process. One JSON file, no database, zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NHTanvir",
+  "bin": {
+    "tiny-ai-gateway": "dist/tag.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "gateway.example.json",
+    "Dockerfile"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "llm",
+    "gateway",
+    "proxy",
+    "rate-limit",
+    "openai",
+    "anthropic",
+    "fallback",
+    "usage",
+    "self-hosted"
+  ]
+}
